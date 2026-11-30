@@ -79,3 +79,30 @@ bundle exec jekyll serve --host 127.0.0.1 --port 4000
 ```
 
 Open `http://127.0.0.1:4000/brew-day/`. Enter values and check steps, reload to verify restoration, export a batch, start a new batch, and import the file. Try malformed and incompatible files; they must leave the draft untouched. Check long notes in Print / PDF and test narrow phone widths. Review storage failure and multi-tab behavior before any public launch of this prototype.
+
+
+## DME addition calculator prototype
+
+The browser-only tool at `/dme/` estimates an unhopped dry malt extract addition from measured, unfermented wort and a **planned final kettle volume before transfer losses**. It links from Brewing resources and the Brew-day notebook. This is a first pass for local review, not a production release.
+
+- `assets/dme-core.mjs` validates inputs, converts liters to US gallons, balances point-gallons, and formats a Notebook note.
+- `assets/dme.mjs` handles the form, product presets, unit switching, accessible validation, results, math explanation, clipboard fallback, and printing.
+- `assets/dme.css` provides responsive and print styles matching the existing site.
+- `tests/dme-core.test.mjs` checks the extract balance, metric equivalence, concentration/no-addition cases, custom yield, validation, and exported note.
+
+Use cooled-equivalent volumes and SG from a cooled/corrected sample. There is no automatic hydrometer or thermal-volume correction. The final kettle volume must already account for remaining boil-off, DME solution volume and any added slurry/top-up water. The calculation assumes measured extract is retained through the remaining boil/additions. It does not apply mash efficiency to DME or predict FG, ABV, IBU, or a water plan.
+
+`DME lb = max(0, [final kettle US gal × target gravity points − measured US gal × measured gravity points] ÷ DME PPG)`
+
+For 5.9 US gal at 1.038, targeting 5.5 US gal at 1.106 and 45 PPG: `(583 − 224.2) / 45 = 7.9733 lb` (approximately 3.62 kg). Generic DME defaults to an estimated 45 PPG. Briess Golden Light, Pilsen Light, Sparkling Amber and Traditional Dark presets derive approximately 45 PPG from the manufacturer's usage tables (1.11 lb per US gal at 1.050); product links appear beside the preset. These are typical planning values, not guaranteed lot analyses. Custom yield remains editable. Color is not used to infer yield or fermentability. US/metric switching converts entered volumes instead of relabeling their numbers.
+
+**Copy notebook note** copies a clearly labeled planned addition with room for actuals; paste it into the existing Notebook's Pre-boil notes. The calculator does not read or change Notebook drafts, exports, or storage. Clipboard failure exposes selectable text. Print/PDF includes the input assumptions and calculation note. There is no calculator persistence, account, analytics, or network submission; reload clears the form. Sources open in a new tab.
+
+Checks:
+
+```sh
+node --test tests/*.test.mjs
+bundle exec jekyll build
+```
+
+Preview `/dme/` at desktop and phone widths. Try the example, custom yield, liters, empty/invalid inputs, a target already met/exceeded, changing inputs after calculating, copying (including clipboard denial), and Print/PDF. Confirm the Notebook still saves/exports as before. Keep the existing draft backed up when testing the Notebook.
