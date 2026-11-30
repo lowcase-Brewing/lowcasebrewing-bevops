@@ -16,6 +16,10 @@ External resources open in a new tab so you can keep your place here.
 
 A beer-agnostic checklist and batch record for your own recipe, ingredients, and targets. Record actual measurements, keep notes, export or import a batch file, and print the record. Your draft stays in this browser; export it to keep your own copy.
 
+### [DME addition calculator prototype]({{ '/dme/' | relative_url }})
+
+Estimate an unhopped dry malt extract addition from measured wort volume and gravity and a planned final kettle volume. Choose a product yield, see the math, then copy a note into the Brew-day notebook or print the result. Use cooled-equivalent volumes and a cooled or corrected gravity reading; this prototype does not perform temperature corrections or plan water volumes. Inputs stay in the current tab and clear on reload.
+
 ## Calculators we're exploring
 
 ### [Brewer's Friend: all-grain OG, FG & ABV](https://www.brewersfriend.com/allgrain-ogfg/){:target="_blank" rel="noopener noreferrer" title="Opens in a new tab"}

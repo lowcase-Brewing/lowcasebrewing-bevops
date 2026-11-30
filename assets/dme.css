@@ -1,0 +1,71 @@
+.dme-app { --dme-line:#d8ded5; --dme-muted:#50616a; --dme-olive:#536317; max-width:980px; margin:auto; }
+.dme-app [hidden] { display:none !important; }
+.dme-heading { max-width:790px; margin-bottom:32px; }
+.dme-heading h1 { margin-bottom:18px; }
+.dme-lead { font-size:25px; line-height:1.4; }
+.dme-local, .dme-help { color:var(--dme-muted); font-size:13px; line-height:1.6; font-weight:400; }
+.dme-local { border-left:3px solid var(--dme-line); padding-left:14px; }
+#dme-form { border:1px solid var(--dme-line); border-radius:5px; background:#fffefa; padding:28px; }
+.dme-form-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }
+.dme-form-heading h2 { font-size:30px; margin:0; }
+.dme-basis { font-size:14px; line-height:1.65; color:var(--dme-muted); max-width:800px; }
+.dme-input-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:20px; }
+.dme-app fieldset { min-width:0; border:0; padding:0; margin:0; }
+.dme-app legend { font-size:18px; font-weight:600; width:100%; margin-bottom:16px; }
+.dme-app legend span { font:12px/1.5 monospace; color:var(--dme-olive); margin-right:10px; }
+.dme-field { display:block; min-width:0; font-size:14px; font-weight:600; margin:0 0 18px; }
+.dme-app input,.dme-app select,.dme-app textarea { box-sizing:border-box; display:block; width:100%; min-width:0; border:1px solid #aeb9aa; border-radius:3px; min-height:46px; padding:10px 12px; margin:7px 0 0; color:#142b3a; background:white; font:400 17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+.dme-app input::placeholder { color:#6a756c; opacity:1; }
+.dme-app input[aria-invalid=true],.dme-app select[aria-invalid=true] { border-color:#a03c22; }
+.dme-app .dme-help { display:block; margin:7px 0 0; }
+.dme-unit-field { max-width:230px; }
+.dme-unit { font-weight:400; white-space:nowrap; color:var(--dme-muted); }
+.dme-extract { border-top:1px solid var(--dme-line) !important; padding-top:20px !important; margin-top:8px !important; }
+.dme-extract-grid { display:grid; grid-template-columns:2fr 1fr; gap:24px; }
+.dme-extract-grid .dme-field { margin-bottom:0; }
+.dme-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:24px; }
+.dme-button { appearance:none; min-height:46px; border:1px solid #aeb9aa; border-radius:4px; padding:11px 16px; color:#142b3a; background:white; font:600 14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; cursor:pointer; }
+.dme-button:hover { background:#edf0e5; }
+.dme-button.primary { color:white; background:var(--dme-olive); border-color:var(--dme-olive); }
+.dme-button.primary:hover { background:#40500f; }
+.dme-button.quiet { background:transparent; }
+.dme-app :is(input,select,textarea,button,summary):focus-visible { outline:3px solid #b26a10; outline-offset:3px; }
+.dme-message { background:#fff1d6; border-left:4px solid #a86411; padding:16px; font-size:14px; margin:16px 0; }
+.dme-message ul { margin:8px 0 0 20px; }
+.dme-field-error { display:block; font-size:13px; color:#91331f; font-weight:500; margin-top:5px; }
+.dme-field-error:empty { display:none; }
+.dme-status { font-size:14px; color:var(--dme-olive); margin:18px 0; }
+.dme-result { border:1px solid #c4ceb4; border-top:4px solid var(--dme-olive); border-radius:4px; padding:30px; background:#f0f3e8; margin:24px 0; }
+.dme-result .eyebrow { margin-bottom:12px; }
+.dme-result h2 { font-size:clamp(29px,4vw,40px); margin-bottom:12px; }
+.dme-result h2:focus { outline:none; }
+.dme-secondary { font-size:20px; font-variant-numeric:tabular-nums; }
+.dme-math { margin-top:24px; border-top:1px solid #c4ceb4; padding-top:18px; }
+.dme-app summary { cursor:pointer; font-weight:600; min-height:36px; text-decoration:underline; text-underline-offset:4px; }
+.dme-math p,.dme-math li { font-size:15px; overflow-wrap:anywhere; }
+.dme-math ol { margin:14px 0 14px 24px; }
+.dme-math li { margin-bottom:10px; padding-left:4px; }
+.dme-result-actions a { font-size:14px; }
+.dme-note { margin-top:22px; }
+.dme-note textarea { font-size:14px; resize:vertical; min-height:200px; }
+.dme-about { border-top:1px solid var(--dme-line); padding-top:26px; margin-top:34px; }
+.dme-about h2 { font-size:27px; }
+.dme-about li { color:var(--dme-muted); font-size:14px; margin-bottom:8px; }
+.dme-print-only { display:none; }
+@media(max-width:650px) {
+  #dme-form { padding:22px 18px; }
+  .dme-input-grid,.dme-extract-grid { grid-template-columns:1fr; gap:12px; }
+  .dme-heading h1 { font-size:38px; }
+  .dme-lead { font-size:22px; }
+  .dme-result { padding:24px 18px; }
+  .dme-form-heading h2 { font-size:27px; }
+  .dme-extract-grid .dme-field { margin-bottom:12px; }
+}
+@media print {
+  .site-header,.site-footer,.skip-link,.dme-heading,#dme-form,.dme-status,.dme-about,.dme-math,.dme-note,.dme-result-actions { display:none !important; }
+  .wrapper,.page-content { max-width:none; margin:0; padding:0; }
+  .dme-result { border:0; background:white; padding:0; margin:0; }
+  .dme-print-only { display:block; white-space:pre-wrap; overflow-wrap:anywhere; font:11pt/1.5 Arial,sans-serif; }
+  .dme-result h2 { font-size:22pt; }
+  .dme-result .dme-help { display:none; }
+}

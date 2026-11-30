@@ -1,0 +1,58 @@
+---
+layout: default
+title: DME addition calculator
+description: Estimate a dry malt extract addition from measured wort volume and gravity, with the math explained and a note for your brew-day notebook.
+---
+<link rel="stylesheet" href="{{ '/assets/dme.css' | relative_url }}">
+<div class="dme-app" id="dme-app">
+  <header class="dme-heading">
+    <p class="eyebrow">BevOps workbench / local prototype</p>
+    <h1>DME addition calculator</h1>
+    <p class="dme-lead">Measure what the mash gave you.<br>Fill the gap without guessing.</p>
+    <p>For unfermented wort and unhopped <strong>dry malt extract</strong>. Enter your readings and planned final kettle volume. We’ll work out the addition and show our working.</p>
+    <p class="dme-local">Calculations stay in this tab. Copy a note or print the result to keep it; reloading clears the form.</p>
+  </header>
+  <noscript><p>This calculator needs JavaScript. Enable JavaScript and reload to calculate an addition.</p></noscript>
+  <div id="dme-workbench" hidden>
+    <form id="dme-form" novalidate>
+      <div class="dme-form-heading"><h2>Your wort, your target</h2><button type="button" id="dme-example" class="dme-button quiet">Try an example</button></div>
+      <p class="dme-basis" id="dme-basis"><strong>Use cooled-equivalent volumes and a cooled or corrected SG reading.</strong> This tool does not correct hot measurements. Final volume includes the DME and all slurry/top-up water, before kettle-to-fermenter losses.</p>
+      <div id="dme-errors" class="dme-message" role="alert" hidden></div>
+      <label class="dme-field dme-unit-field" for="units">Volume units<select id="units" name="units"><option value="gal">US gallons</option><option value="l">Liters</option></select><span class="dme-field-error" id="units-error"></span></label>
+      <div class="dme-input-grid">
+        <fieldset><legend><span>01</span> What you measured</legend>
+          <label class="dme-field" for="currentVolume">Wort volume before this DME addition <span class="dme-unit">(US gal)</span><input id="currentVolume" name="currentVolume" inputmode="decimal" type="text" placeholder="e.g. 5.9" aria-describedby="dme-basis currentVolume-error"><span class="dme-field-error" id="currentVolume-error"></span></label>
+          <label class="dme-field" for="currentGravity">Measured gravity (SG)<input id="currentGravity" name="currentGravity" inputmode="decimal" type="text" placeholder="e.g. 1.038" aria-describedby="gravity-help currentGravity-error"><span id="gravity-help" class="dme-help">Mix thoroughly and cool the sample to your instrument’s calibration temperature, or apply its correction.</span><span class="dme-field-error" id="currentGravity-error"></span></label>
+        </fieldset>
+        <fieldset><legend><span>02</span> Where you want to finish</legend>
+          <label class="dme-field" for="finalVolume">Planned final kettle volume <span class="dme-unit">(US gal)</span><input id="finalVolume" name="finalVolume" inputmode="decimal" type="text" placeholder="e.g. 5.5" aria-describedby="final-help finalVolume-error"><span id="final-help" class="dme-help">After remaining boiling and additions, before transfer losses. Use your recipe’s volume plan.</span><span class="dme-field-error" id="finalVolume-error"></span></label>
+          <label class="dme-field" for="targetGravity">Target original gravity (SG)<input id="targetGravity" name="targetGravity" inputmode="decimal" type="text" placeholder="e.g. 1.106" aria-describedby="targetGravity-error"><span class="dme-field-error" id="targetGravity-error"></span></label>
+        </fieldset>
+      </div>
+      <fieldset class="dme-extract"><legend><span>03</span> Your dry malt extract</legend>
+        <div class="dme-extract-grid">
+          <label class="dme-field" for="product">DME product<select id="product" name="product" aria-describedby="product-note product-error"></select><span class="dme-field-error" id="product-error"></span></label>
+          <label class="dme-field" for="ppg">Gravity yield (PPG)<input id="ppg" name="ppg" type="text" inputmode="decimal" value="45" aria-describedby="yield-help ppg-error"><span class="dme-field-error" id="ppg-error"></span></label>
+        </div>
+        <p id="product-note" class="dme-help"></p>
+        <p id="yield-help" class="dme-help">PPG means points per pound per US gallon: 45 PPG is approximately 1.045 from 1 lb DME in 1 US gal of final wort. Presets use approximate manufacturer yields. Editing the yield selects Custom.</p>
+      </fieldset>
+      <div class="dme-actions"><button type="submit" class="dme-button primary">Calculate DME addition</button><button type="button" id="dme-reset" class="dme-button quiet">Clear</button></div>
+    </form>
+    <p id="dme-status" class="dme-status" role="status" aria-live="polite"></p>
+    <section id="dme-result" class="dme-result" aria-labelledby="result-title" hidden>
+      <p class="eyebrow">Your addition estimate</p><h2 id="result-title" tabindex="-1"></h2>
+      <p id="result-secondary" class="dme-secondary"></p><p id="result-context"></p>
+      <p id="result-caution" class="dme-help"></p>
+      <details class="dme-math" id="dme-math"><summary>Show me the math</summary><div id="math-steps"></div></details>
+      <div class="dme-actions dme-result-actions"><button type="button" class="dme-button primary" id="copy-dme">Copy notebook note</button><button type="button" class="dme-button" id="print-dme">Print / PDF</button><a href="{{ '/brew-day/' | relative_url }}">Open the Brew-day notebook</a></div>
+      <details class="dme-note" id="note-details"><summary>Your brew-day note</summary><p class="dme-help">Paste this into the Notebook’s Pre-boil notes. Fill in the actual addition and final readings on brew day.</p><label for="dme-note" class="dme-help">Calculation note</label><textarea id="dme-note" readonly rows="10"></textarea></details>
+      <pre id="dme-print-note" class="dme-print-only"></pre>
+    </section>
+  </div>
+  <aside class="dme-about"><h2>A gravity estimate, with a few ground rules</h2>
+    <ul><li>Use this before fermentation. It does not interpret alcohol-affected readings.</li><li>The final kettle volume must allow for dissolved DME, remaining boil-off and any added water. The calculator does not create a water plan.</li><li>DME is already extracted: do not apply mash efficiency to its yield.</li><li>Equal gravity additions can differ in color, flavor and fermentability. This tool does not predict final gravity, ABV or bitterness. Recheck your hops if changing boil gravity or extract timing.</li><li>Use dry extract yield here; liquid malt extract has a different water content.</li></ul>
+    <p class="dme-help">Method: balance measured and target gravity points, then divide the shortfall by extract yield. <a href="https://homebrewersassociation.org/how-to-brew/working-with-extract-recipes/" target="_blank" rel="noopener noreferrer">AHA extract guidance</a> · <a href="https://brewingwithbriess.com/products/extracts/" target="_blank" rel="noopener noreferrer">Briess product information</a></p>
+  </aside>
+</div>
+<script type="module" src="{{ '/assets/dme.mjs' | relative_url }}"></script>
