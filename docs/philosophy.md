@@ -64,13 +64,13 @@ Each batch should leave the brewer with more knowledge than they had before brew
 
 ## Principles of BevOps
 
-Repeatability
+**Repeatability**
 
 Successful results should be reproducible.
 
 Brewers should strive to document recipes, ingredients, procedures, and environmental conditions so that future batches can be recreated with confidence.
 
-Observability
+**Observability**
 
 Brewers should collect meaningful data and observations throughout the brewing process.
 
@@ -78,13 +78,13 @@ Understanding what happened is important.
 
 Understanding why it happened is even more valuable.
 
-Continuous Improvement
+**Continuous Improvement**
 
 Brewing is an iterative process.
 
 Every batch creates opportunities to refine recipes, improve processes, and increase consistency.
 
-Simplicity
+**Simplicity**
 
 BevOps should remain approachable.
 
@@ -92,7 +92,7 @@ Documentation should support brewing, not become a burden.
 
 The framework should be adapted to fit the needs of the brewer.
 
-Enjoyment
+**Enjoyment**
 
 Beer exists to be enjoyed.
 
