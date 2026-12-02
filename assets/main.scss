@@ -25,7 +25,7 @@ p { margin-bottom: 20px; }
 .bevops-brand, .bevops-brand:visited { display: flex; flex-direction: column; color: $ink; text-decoration: none; line-height: 1.25; }
 .bevops-brand strong { font-size: 34px; letter-spacing: -.06em; }
 .bevops-brand strong span { color: $olive; }
-.bevops-brand > span { margin-top: 3px; color: $muted; font-size: 12px; letter-spacing: .025em; }
+.bevops-brand > span { margin-top: 5px; color: $muted; font-size: 16px; font-weight: 600; letter-spacing: .025em; }
 .bevops-nav { display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 15px; font-weight: 600; }
 .bevops-nav a { text-decoration: none; padding: 8px 0; }
 .bevops-nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; }

@@ -6,9 +6,9 @@ title: BevOps Philosophy
 
 ## What is BevOps?
 
-BevOps is the application of DevOps-inspired principles to brewing. At its core, BevOps seeks to improve repeatability, observability, and continuous improvement while preserving the creativity and experimentation that make homebrewing enjoyable.
+At lowcase Brewing, we use BevOps to describe our application of DevOps-inspired principles to homebrewing. Our approach seeks to improve repeatability, observability, and continuous improvement while preserving the creativity and experimentation that make homebrewing enjoyable.
 
-Brewing is equal parts science and art. Recipes evolve. Processes improve. Ingredients change. BevOps provides a framework for documenting those changes so that successful batches can be repeated, lessons can be preserved, and improvements can be made intentionally rather than accidentally.
+Brewing is equal parts science and art. Recipes evolve. Processes improve. Ingredients change. Our BevOps Handbook provides a framework for documenting those changes so that successful batches can be repeated, lessons can be preserved, and improvements can be made intentionally rather than accidentally.
 
 Brew → Iterate → Improve → Enjoy
 

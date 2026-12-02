@@ -1,8 +1,10 @@
 ---
 layout: page
 title: The BevOps Handbook
-description: DevOps-inspired principles for repeatable, observable, enjoyable brewing.
+description: The BevOps Handbook from lowcase Brewing. DevOps-inspired principles for repeatable, observable, enjoyable homebrewing.
 ---
+
+**From lowcase Brewing in Weslaco, Texas.**
 
 *“BevOps applies DevOps principles to brewing to improve repeatability, observability, and continuous improvement while preserving the creativity and experimentation that make homebrewing enjoyable.”*
 
@@ -10,7 +12,7 @@ description: DevOps-inspired principles for repeatable, observable, enjoyable br
 
 ## Overview
 
-BevOps is a framework that applies DevOps-inspired principles to brewing in order to improve repeatability, observability, and continuous improvement while preserving the creativity that makes homebrewing enjoyable.
+The BevOps Handbook documents lowcase Brewing’s approach to applying DevOps-inspired principles to homebrewing in order to improve repeatability, observability, and continuous improvement while preserving the creativity that makes homebrewing enjoyable.
 
 The purpose of BevOps is not to eliminate creativity from brewing. The purpose of BevOps is to document creativity so it can be repeated, improved, and shared.
 
