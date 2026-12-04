@@ -20,6 +20,12 @@ A beer-agnostic checklist and batch record for your own recipe, ingredients, and
 
 Estimate an unhopped dry malt extract addition from measured wort volume and gravity and a planned final kettle volume. Choose a product yield, see the math, then copy a note into the Brew-day notebook or print the result. Use cooled-equivalent volumes and a cooled or corrected gravity reading; this prototype does not perform temperature corrections or plan water volumes. Inputs stay in the current tab and clear on reload.
 
+### [Target IBU hop planner prototype]({{ '/ibu/' | relative_url }})
+
+Work backward from a target bitterness to a boiled hop dose. Plan one addition or keep other boil additions fixed and calculate the remaining bittering addition. Enter your chosen hops’ package AA%, compare the dose with a package-rounded shopping list, and copy or print the plan.
+
+Uses Tinseth with an explicit midpoint-volume boil-gravity approximation and hop-form factors. Full-volume boils with all extract present from the start only; no top-up water, late extract, whirlpool, flameout, or dry-hop model. Results are estimates, not measured bitterness. Inputs stay in the current tab and clear on reload.
+
 ## Calculators we're exploring
 
 ### [Brewer's Friend: all-grain OG, FG & ABV](https://www.brewersfriend.com/allgrain-ogfg/){:target="_blank" rel="noopener noreferrer" title="Opens in a new tab"}

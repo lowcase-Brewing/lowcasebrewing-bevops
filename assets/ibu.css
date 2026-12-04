@@ -1,0 +1,35 @@
+.ibu-app{--ibu-line:#d8ded5;--ibu-muted:#50616a;--ibu-olive:#536317;max-width:980px;margin:auto}
+.ibu-app [hidden]{display:none!important}
+.ibu-heading{max-width:790px;margin-bottom:32px}
+.ibu-heading h1{margin-bottom:18px}.ibu-lead{font-size:1.55rem;line-height:1.4}
+.ibu-help,.ibu-basis{color:var(--ibu-muted);font-size:.9375rem;line-height:1.6;font-weight:400}
+.ibu-heading>.ibu-help{border-left:3px solid var(--ibu-line);padding-left:14px}
+#ibu-form{border:1px solid var(--ibu-line);border-radius:5px;background:#fffefa;padding:28px}
+.ibu-form-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.ibu-form-heading h2{font-size:1.875rem;margin:0}
+.ibu-app fieldset{min-width:0;margin:0;padding:0;border:0}.ibu-app legend{font-size:1.125rem;font-weight:600;width:100%;margin-bottom:16px}
+.ibu-modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px!important}
+.ibu-modes label{display:flex;align-items:flex-start;gap:10px;border:1px solid #aeb9aa;border-radius:4px;padding:15px;cursor:pointer}
+.ibu-modes label:has(:checked){border-color:var(--ibu-olive);background:#edf0e5;box-shadow:inset 0 0 0 1px var(--ibu-olive)}
+.ibu-modes input{margin-top:6px;accent-color:var(--ibu-olive);flex-shrink:0}.ibu-modes strong,.ibu-modes small{display:block}.ibu-modes strong{font-size:1rem}.ibu-modes small{font-size:.875rem;line-height:1.5;color:var(--ibu-muted);margin-top:6px}
+.ibu-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.ibu-field{display:block;min-width:0;font-size:1rem;font-weight:600;margin:0 0 18px}
+.ibu-field>span[data-volume-unit],.ibu-field>span[data-weight-unit]{font-weight:400;white-space:nowrap}
+.ibu-field input,.ibu-field select,.ibu-note textarea{box-sizing:border-box;display:block;width:100%;min-width:0;min-height:46px;padding:10px 12px;margin:7px 0 0;border:1px solid #aeb9aa;border-radius:3px;color:#142b3a;background:white;font:400 1rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.ibu-field input::placeholder{color:#6a756c;opacity:1}.ibu-field .ibu-help{display:block;margin-top:7px}
+.ibu-app [aria-invalid=true]{border-color:#a03c22}.ibu-field-error{display:block;font-size:.875rem;line-height:1.5;color:#91331f;font-weight:500;margin-top:5px}.ibu-field-error:empty{display:none}
+.ibu-group{border-top:1px solid var(--ibu-line)!important;padding-top:24px!important;margin-top:18px!important}.ibu-pack{max-width:240px}
+.ibu-fixed-row{border:1px solid var(--ibu-line);border-radius:4px;padding:20px;margin-bottom:18px;background:white}.ibu-fixed-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.ibu-fixed-heading h3{font:600 1.0625rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0}
+.ibu-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
+.ibu-button{appearance:none;min-height:46px;border:1px solid #aeb9aa;border-radius:4px;padding:11px 16px;color:#142b3a;background:white;font:600 .9375rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}.ibu-button:hover{background:#edf0e5}.ibu-button.primary{color:white;background:var(--ibu-olive);border-color:var(--ibu-olive)}.ibu-button.primary:hover{background:#40500f}.ibu-button:disabled{opacity:.6;cursor:default}
+.ibu-app :is(input,select,textarea,button,summary,.ibu-table-scroll):focus-visible{outline:3px solid #b26a10;outline-offset:3px}
+.ibu-message{background:#fff1d6;border-left:4px solid #a86411;padding:16px;font-size:1rem;margin:16px 0}.ibu-message ul{margin:8px 0 0 20px}
+.ibu-status{font-size:.9375rem;color:var(--ibu-olive);margin:18px 0}
+.ibu-result{border:1px solid #c4ceb4;border-top:4px solid var(--ibu-olive);border-radius:4px;padding:30px;background:#f0f3e8;margin:24px 0}.ibu-result .eyebrow{margin-bottom:12px}.ibu-result h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:12px}.ibu-result h2:focus{outline:none}.ibu-result h3{font-size:1.35rem;margin:30px 0 14px}
+.ibu-budget{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0;padding:18px 0;border-top:1px solid #c4ceb4;border-bottom:1px solid #c4ceb4}.ibu-budget span{display:block;font-size:.875rem;color:var(--ibu-muted)}.ibu-budget strong{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.ibu-table-scroll{overflow-x:auto;max-width:100%;margin-bottom:20px}.ibu-app table{width:100%;min-width:560px;margin:0;background:white;font-size:.9375rem;border-collapse:collapse;table-layout:auto}.ibu-app caption{text-align:left;font-weight:600;padding-bottom:10px}.ibu-app th,.ibu-app td{padding:12px;text-align:left;border:1px solid #c4ceb4;overflow-wrap:anywhere}.ibu-app th{background:#e6ebda}.ibu-app td small{display:block;font-size:.875rem;color:var(--ibu-muted)}
+.ibu-shopping{display:grid;gap:12px}.ibu-shopping article{border-left:3px solid var(--ibu-olive);padding:12px 16px;background:#fffefa;overflow-wrap:anywhere}.ibu-shopping p{margin:0}.ibu-shopping .ibu-help{margin-top:4px}
+.ibu-math,.ibu-note{border-top:1px solid #c4ceb4;padding-top:18px;margin-top:24px}.ibu-app summary{cursor:pointer;font-weight:600;min-height:40px;text-decoration:underline;text-underline-offset:4px}.ibu-math p,.ibu-math li{font-size:.9375rem;overflow-wrap:anywhere}.ibu-math li{margin-bottom:10px}.ibu-math code{white-space:normal}.ibu-note textarea{font-size:.9375rem;min-height:250px;resize:vertical}
+.ibu-about{border-top:1px solid var(--ibu-line);padding-top:26px;margin-top:34px}.ibu-about h2{font-size:1.7rem}.ibu-about li{color:var(--ibu-muted);font-size:.9375rem;margin-bottom:12px}
+.ibu-print,.ibu-print-empty{display:none}
+@media(max-width:650px){#ibu-form{padding:22px 18px}.ibu-grid,.ibu-modes{grid-template-columns:1fr}.ibu-heading h1{font-size:2.3rem}.ibu-result{padding:24px 18px}.ibu-budget{grid-template-columns:1fr 1fr}.ibu-fixed-row{padding:16px}.ibu-fixed-heading{align-items:flex-start}.ibu-form-heading h2{font-size:1.6rem}.ibu-app th,.ibu-app td{padding:9px}}
+@media print{.site-header,.site-footer,.skip-link,.ibu-heading,#ibu-form,.ibu-status,.ibu-about{display:none!important}.wrapper,.page-content{max-width:none;margin:0;padding:0}.ibu-result{border:0;background:white;padding:0;margin:0}.ibu-result>:not(.ibu-print){display:none!important}.ibu-print{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:11pt/1.5 Arial,sans-serif}.ibu-app:not(.has-result) .ibu-print-empty{display:block}}

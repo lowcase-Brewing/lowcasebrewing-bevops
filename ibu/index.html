@@ -1,0 +1,73 @@
+---
+layout: default
+title: Target IBU hop planner
+description: Plan a boiled hop addition for a target IBU, or finish your bittering addition after accounting for other hops. A brewing tool from lowcase Brewing.
+---
+<link rel="stylesheet" href="{{ '/assets/ibu.css' | relative_url }}">
+<div class="ibu-app" id="ibu-app">
+  <header class="ibu-heading">
+    <p class="eyebrow">From the lowcase Brewing workbench</p>
+    <h1>Target IBU hop planner</h1>
+    <p class="ibu-lead">Choose your bitterness.<br>Work back to the hops.</p>
+    <p>Plan one boiled addition, or keep the additions you’ve already chosen and calculate what’s left for your bittering hops.</p>
+    <p class="ibu-help">First-version prototype. Inputs stay in this tab and aren’t saved by the planner. Copy or print your plan before reloading.</p>
+  </header>
+  <noscript><p>This planner needs JavaScript. Enable JavaScript and reload to calculate a hop plan.</p></noscript>
+  <div id="ibu-workbench" hidden>
+    <form id="ibu-form" novalidate>
+      <div class="ibu-form-heading"><h2>Your beer, your target</h2><button class="ibu-button" type="button" id="ibu-example">Try an example</button></div>
+      <div id="ibu-errors" class="ibu-message" role="alert" hidden></div>
+      <fieldset class="ibu-modes"><legend>What are you planning?</legend>
+        <label><input type="radio" name="mode" value="single" checked><span><strong>Plan one addition</strong><small>Calculate the full target from one boiled addition.</small></span></label>
+        <label><input type="radio" name="mode" value="finish"><span><strong>Finish my bittering addition</strong><small>Keep other additions fixed and fill the remaining IBU target.</small></span></label>
+      </fieldset>
+      <p id="ibu-basis" class="ibu-basis"><strong>Use cooled-equivalent kettle volumes, before transfer losses.</strong> This version assumes all extract is present at the start, with no top-up water or late extract additions. Choose your hop varieties for the beer, then enter the actual package AA%.</p>
+      <div class="ibu-grid">
+        <label class="ibu-field" for="units">Units<select id="units" name="units"><option value="us">US gallons / ounces</option><option value="metric">Liters / grams</option></select></label>
+        <label class="ibu-field" for="targetIbu">Target bitterness (IBU)<input id="targetIbu" name="targetIbu" type="text" inputmode="decimal" placeholder="e.g. 22"></label>
+        <label class="ibu-field" for="preVolume">Pre-boil kettle volume <span data-volume-unit>(US gal)</span><input id="preVolume" name="preVolume" type="text" inputmode="decimal" placeholder="e.g. 6.5" aria-describedby="ibu-basis"></label>
+        <label class="ibu-field" for="postVolume">Post-boil kettle volume <span data-volume-unit>(US gal)</span><input id="postVolume" name="postVolume" type="text" inputmode="decimal" placeholder="e.g. 5" aria-describedby="ibu-basis"></label>
+        <label class="ibu-field" for="og">Target original gravity (SG)<input id="og" name="og" type="text" inputmode="decimal" placeholder="e.g. 1.050"></label>
+      </div>
+      <fieldset class="ibu-group"><legend>The addition to calculate</legend>
+        <p class="ibu-help">Enter minutes the hops will spend in the boil: a 60-minute addition goes in with 60 minutes remaining. Standard pellets and whole cones only.</p>
+        <div class="ibu-grid">
+          <label class="ibu-field" for="bitterName">Hop name (optional)<input id="bitterName" name="bitterName" type="text" maxlength="80" placeholder="Your chosen variety"></label>
+          <label class="ibu-field" for="bitterAa">Package alpha acids (AA %)<input id="bitterAa" name="bitterAa" type="text" inputmode="decimal" placeholder="e.g. 10"><span class="ibu-help">Enter 10 for 10%. AA% varies by crop and lot.</span></label>
+          <label class="ibu-field" for="bitterMinutes">Minutes in boil<input id="bitterMinutes" name="bitterMinutes" type="text" inputmode="decimal" value="60"></label>
+          <label class="ibu-field" for="bitterForm">Hop form<select id="bitterForm" name="bitterForm"><option value="pellet">Standard pellets</option><option value="whole">Whole cones</option></select></label>
+        </div>
+      </fieldset>
+      <fieldset class="ibu-group" id="fixed-section" hidden><legend>Your fixed boil additions</legend>
+        <p class="ibu-help">These weights stay as entered. We subtract their estimated IBUs from your target, then solve the addition above. Up to eight fixed additions.</p>
+        <div id="fixed-rows"></div>
+        <button class="ibu-button" type="button" id="add-fixed">Add another fixed addition</button>
+      </fieldset>
+      <fieldset class="ibu-group"><legend>Turn the plan into a shopping list</legend>
+        <label class="ibu-field ibu-pack" for="packSize">Package size <span data-weight-unit>(oz)</span><input id="packSize" name="packSize" type="text" inputmode="decimal" value="1" aria-describedby="pack-help"></label>
+        <p id="pack-help" class="ibu-help">Use the size your shop sells. One package size applies to all hops, with no stock on hand assumed. Named hops are combined only when the name, AA%, and form match.</p>
+      </fieldset>
+      <div class="ibu-actions"><button class="ibu-button primary" type="submit">Calculate hop plan</button><button class="ibu-button" type="button" id="ibu-clear">Clear</button></div>
+    </form>
+    <p class="ibu-status" id="ibu-status" role="status" aria-live="polite"></p>
+    <section class="ibu-result" id="ibu-result" aria-labelledby="result-title" hidden>
+      <p class="eyebrow">Your estimated hop plan</p><h2 id="result-title" tabindex="-1"></h2>
+      <p id="result-context"></p><p class="ibu-message" id="result-warning" hidden></p>
+      <div class="ibu-budget" aria-label="IBU budget"><div><span>Target</span><strong id="budget-target"></strong></div><div><span>Fixed additions</span><strong id="budget-fixed"></strong></div><div><span>Calculated addition</span><strong id="budget-solved"></strong></div><div><span>Estimated total</span><strong id="budget-total"></strong></div></div>
+      <h3>What to weigh on brew day</h3><p class="ibu-help">On a narrow screen, scroll the schedule sideways to see every column.</p><div class="ibu-table-scroll" tabindex="0" role="region" aria-label="Hop schedule, scroll horizontally if needed"><table><caption>Planned boil additions</caption><thead><tr><th scope="col">Hop / form</th><th scope="col">AA</th><th scope="col">Boil</th><th scope="col">Weigh</th><th scope="col">IBU</th></tr></thead><tbody id="schedule-body"></tbody></table></div>
+      <h3>What to buy</h3><p class="ibu-help">Package rounding is for shopping. <strong>Add the brewing dose above, not the whole purchase.</strong> Update the AA% and recalculate when the hops arrive.</p>
+      <div id="shopping-list" class="ibu-shopping"></div>
+      <details class="ibu-math"><summary>Show me the math and assumptions</summary><div id="math-steps"></div></details>
+      <div class="ibu-actions ibu-result-actions"><button class="ibu-button primary" id="copy-ibu" type="button">Copy notebook note</button><button class="ibu-button" id="print-ibu" type="button">Print / PDF</button><a href="{{ '/brew-day/' | relative_url }}">Open the Brew-day notebook</a></div>
+      <details id="note-details" class="ibu-note"><summary>Your brew-day note</summary><p class="ibu-help">Paste into your Notebook’s hop schedule or notes. This planner doesn’t read or change Notebook drafts.</p><label for="ibu-note">Planned hop schedule and shopping list</label><textarea id="ibu-note" readonly rows="12"></textarea></details>
+      <pre id="ibu-print-note" class="ibu-print"></pre>
+    </section>
+    <p class="ibu-print-empty">Calculate a current hop plan before printing a result.</p>
+  </div>
+  <aside class="ibu-about"><h2>A plan for bitterness, with room for reality</h2>
+    <p>Calculated IBU is an estimate. It doesn’t guarantee a laboratory measurement or how bitter the finished beer will taste. Choose aroma and flavor additions for the beer you want; this planner handles the bitterness arithmetic.</p>
+    <ul><li>Boiled additions only (1–180 minutes). Flameout, whirlpool, hop stands, dry hopping, first-wort hopping, extracts, and concentrated products aren’t modeled.</li><li>Tinseth utilization uses gravity at the midpoint of your pre/post-boil volumes, assuming constant extract and steady volume loss. This approximates the boil with one gravity for every addition; it doesn’t integrate changing gravity over time.</li><li>Standard pellets use a conventional 1.10 multiplier; whole cones use 1.00. Altitude, hop age, pH, chilling time, fermentation losses, and equipment-specific utilization aren’t modeled.</li><li>Pre/post-boil volumes must describe one undiluted boil. For partial boils, top-up water, or late sugar/extract additions, use a recipe tool that models that process.</li></ul>
+    <p class="ibu-help">References: <a href="https://howtobrew.com/section-1/chapter-5/" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">John Palmer: hops and Tinseth calculations</a> · <a href="https://www.brewersfriend.com/ibu-calculator/" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Brewer’s Friend: IBU calculator and pellet convention</a>. Differences in gravity basis and settings can produce different estimates between tools.</p>
+  </aside>
+</div>
+<script type="module" src="{{ '/assets/ibu.mjs' | relative_url }}"></script>
