@@ -106,3 +106,38 @@ bundle exec jekyll build
 ```
 
 Preview `/dme/` at desktop and phone widths. Try the example, custom yield, liters, empty/invalid inputs, a target already met/exceeded, changing inputs after calculating, copying (including clipboard denial), and Print/PDF. Confirm the Notebook still saves/exports as before. Keep the existing draft backed up when testing the Notebook.
+
+
+## Target IBU hop planner prototype
+
+The local tool at `/ibu/` works backward from a target bitterness. **Plan one addition** calculates one boiled hop dose. **Finish my bittering addition** holds up to eight other boil additions fixed, subtracts their estimated IBUs, and solves the selected bittering addition. Fixed additions that meet/exceed the target produce zero additional hops; an exceeded target is clearly reported rather than silently treated as achieved.
+
+- `assets/ibu-core.mjs` contains input validation, Tinseth utilization, forward/inverse bitterness math, package grouping and note formatting.
+- `assets/ibu.mjs` manages the accessible form, dynamic additions, US/metric conversions, validation, stale results, copy fallback and printing.
+- `assets/ibu.css` provides isolated responsive and print styles.
+- `tests/ibu-core.test.mjs` checks reference utilization, round trips, physical unit equivalence, gravity assumptions, remaining-IBU budgeting, target exceeded/met, shopping groups/package boundaries, invalid inputs and note contents.
+
+Use cooled-equivalent **pre- and post-boil kettle volumes before transfer losses**. The model assumes all extract is present from the start and steady volume loss. It estimates pre-boil gravity from target OG and volume conservation, then feeds gravity at the midpoint of the two volumes to every addition. This is a single-gravity approximation, not a time-integrated or per-addition gravity model. Pre-boil volume must be at least post-boil volume. Concentrated boils with dilution, top-up water and late sugar/extract additions are outside this first version.
+
+`boil SG = 1 + (OG − 1) × post-boil liters ÷ [(pre-boil liters + post-boil liters) ÷ 2]`
+
+`U = 1.65 × 0.000125^(boil SG − 1) × [1 − exp(−0.04 × minutes)] ÷ 4.15 × form factor`
+
+`IBU = grams × (AA% ÷ 100) × U × 1,000 ÷ post-boil liters`
+
+`calculated grams = max(0, target IBU − fixed IBU) × post-boil liters ÷ [(AA% ÷ 100) × U × 1,000]`
+
+Standard pellets use a conventional 1.10 factor; whole cones use 1.00. Supported inputs are 0–150 target IBU, 1.000–1.200 target OG, 0.1–30% AA and 1–180 boil minutes. Flameout, whirlpool, hop stands, dry hopping, first-wort hopping, extracts/concentrated hops, altitude, hop age, pH, chilling time, fermentation losses and equipment-specific utilization are not modeled. Calculated bitterness is a planning estimate, not a guarantee of measured IBU or perceived bitterness. References and assumptions are visible on the page.
+
+One editable package size applies to the shopping list, with no inventory assumed. Explicitly named hops are pooled only if name (case-insensitive), AA and form match; unnamed additions remain separate. Packages are rounded up after grouping. The brewing dose remains separate from the purchased amount. Re-enter the actual lot AA% and recalculate before brewing.
+
+US/metric switches convert pre/post volumes, fixed hop weights and package size rather than relabeling values. Results and notes are invalidated when inputs, modes or rows change. Inputs are tab-local: the planner adds no persistence, account, fetch requests or analytics events. Existing site analytics are unchanged. Copy/print includes assumptions, the complete schedule, shopping list and room for actuals; clipboard denial exposes selectable text. The tool does not access or alter Brew-day notebook storage or exports.
+
+Checks:
+
+```sh
+node --test tests/*.test.mjs
+bundle exec jekyll build
+```
+
+Preview `/ibu/` at desktop and phone widths. Use **Try an example** in both modes; check add/remove, exact/exceeded targets, invalid/blank fields, US/metric conversion, matching-hop shopping groups, stale results, copy fallback and Print/PDF. Refresh clears the form. Local review only; nothing is published by these changes.
